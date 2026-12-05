@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ONE AI Lite · 个人全能 AI 助手</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 左侧会话栏 -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">ONE AI</span>
+          <span class="brand-tag">Lite</span>
+        </div>
+        <button class="btn-icon mobile-only" id="closeSidebarBtn" title="关闭侧边栏">✕</button>
+      </div>
+
+      <button class="btn-new-chat" id="newChatBtn">+ 新建对话</button>
+
+      <div class="sidebar-section-title">历史会话</div>
+      <div class="session-list" id="sessionList"></div>
+
+      <div class="sidebar-footer">
+        <button class="btn-ghost" id="exportBtn" title="导出当前对话为 Markdown">导出 Markdown</button>
+        <button class="btn-ghost" id="themeToggleBtn" title="切换浅色或深色主题">切换主题</button>
+      </div>
+    </aside>
+
+    <!-- 主工作区 -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="btn-icon mobile-only" id="openSidebarBtn" title="打开历史会话">☰</button>
+          <select id="modelSelect" class="select-control" aria-label="选择模型"></select>
+          <span class="status-badge" id="statusBadge">加载中...</span>
+        </div>
+
+        <div class="mode-tabs" id="modeTabs">
+          <button class="mode-tab active" data-mode="chat">智能对话</button>
+          <button class="mode-tab" data-mode="writing">深度写作</button>
+          <button class="mode-tab" data-mode="summary">资料总结</button>
+          <button class="mode-tab" data-mode="study">学习辅导</button>
+        </div>
+      </header>
+
+      <!-- 消息展示区 -->
+      <section class="chat-viewport" id="chatViewport">
+        <div class="welcome-card" id="welcomeCard">
+          <h1>一个 AI，连接工作、生活与学习</h1>
+          <p>支持多模型切换、实时流式回复与本地文本文件分析。选择一个快捷话题，或直接在下方输入开始。</p>
+          <div class="prompt-grid">
+            <button class="prompt-chip" data-prompt="帮我把本周产品测试的进展整理成一封简洁的周报邮件，包含已完成项、风险和下周计划。">整理简洁周报邮件</button>
+            <button class="prompt-chip" data-prompt="请用通俗易懂的例子，帮我解释什么是 REST API 以及前后端是如何交互的。">通俗讲解 REST API</button>
+            <button class="prompt-chip" data-prompt="帮我制定一份为期 7 天的高效自学计划，每天 1 小时，目标是看懂基础的前端项目代码。">制定 7 天学习计划</button>
+            <button class="prompt-chip" data-prompt="我想做一个面向个人用户的小工具，帮我列出 3 个低成本验证需求的方法。">低成本产品验证思路</button>
+          </div>
+        </div>
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <!-- 底部输入区 -->
+      <footer class="composer-wrap">
+        <div class="attachment-bar hidden" id="attachmentBar">
+          <span id="attachmentName"></span>
+          <button class="btn-remove-file" id="removeFileBtn" title="移除附件">✕</button>
+        </div>
+
+        <form class="composer" id="chatForm">
+          <label class="btn-attach" for="fileInput" title="上传文本文件 (.txt .md .csv .json .js .py)">
+            📎
+            <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.js,.ts,.py,.html,.css,.xml,.log" hidden />
+          </label>
+          <textarea
+            id="promptInput"
+            rows="1"
+            placeholder="输入你的问题，Enter 发送，Shift + Enter 换行..."
+          ></textarea>
+          <button type="submit" class="btn-send" id="sendBtn">发送</button>
+          <button type="button" class="btn-stop hidden" id="stopBtn">停止</button>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
