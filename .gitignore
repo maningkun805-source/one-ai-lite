@@ -1,0 +1,15 @@
+# 环境变量（绝对不要上传包含真实 API Key 的 .env 文件！）
+.env
+.env.local
+.env.*.local
+
+# 依赖与日志
+node_modules/
+npm-debug.log*
+*.log
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

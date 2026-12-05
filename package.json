@@ -1,0 +1,23 @@
+{
+  "name": "one-ai-lite",
+  "version": "0.1.0",
+  "description": "ONE AI Lite - 轻量级开源个人全能 AI 助手（零依赖 Node.js + 多模型流式对话 + 文件分析）",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "ai",
+    "chatbot",
+    "deepseek",
+    "qwen",
+    "openai",
+    "one-ai",
+    "open-source"
+  ],
+  "license": "MIT"
+}
